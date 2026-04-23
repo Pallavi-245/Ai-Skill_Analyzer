@@ -1,0 +1,14 @@
+const fs = require('fs');
+const PDFParser = require("pdf2json");
+
+let buffer = fs.readFileSync('../Sample_Resumes/1_Frontend_React_Developer.pdf');
+
+let pdfParser = new PDFParser(this, 1);
+pdfParser.on("pdfParser_dataError", errData => console.error(errData.parserError) );
+pdfParser.on("pdfParser_dataReady", pdfData => {
+    let text = pdfParser.getRawTextContent();
+    console.log("Extraction complete.", text.length);
+    console.log(text.substring(0, 100));
+});
+
+pdfParser.parseBuffer(buffer);
